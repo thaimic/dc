@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập Lớp 2 cho Nhím</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f8f8f8;
+  }
+
+  /* Thanh tiêu đề và nút môn */
+  header {
+    position: sticky;
+    top: 0;
+    background: #0078d7;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: nowrap; /* tất cả trên 1 dòng */
+    z-index: 1000;
+  }
+
+  header h1 {
+    font-size: 20px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  header button {
+    background: white;
+    color: #0078d7;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  header button:hover {
+    background: #005ea6;
+    color: white;
+  }
+
+  /* Dòng link dưới */
+  #subject-links {
+    text-align: center;
+    background: #e8f0fe;
+    padding: 10px 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  #subject-links a {
+    color: #0078d7;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+  }
+
+  #subject-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* Khung nội dung */
+  #content {
+    padding: 20px;
+    background: white;
+    max-width: 900px;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  }
+
+  /* Nút in trang */
+  #printBtn {
+    background: #fff;
+    color: #0078d7;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #printBtn:hover {
+    background: #005ea6;
+    color: white;
+  }
+
+  @media print {
+    header, #subject-links, #printBtn {
+      display: none;
+    }
+    body {
+      background: white;
+    }
+    #content {
+      box-shadow: none;
+      margin: 0;
+      padding: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <header>
+   
+    <button onclick="loadSubject('Toan.html','toan')">Toán</button>
+    <button onclick="loadSubject('tiengviet.html','tiengviet')">Tiếng Việt</button>
+    <button onclick="loadSubject('tienganh.html','tienganh')">Tiếng Anh</button>
+    <button id="printBtn" onclick="window.print()">🖨️ In trang</button>
+  </header>
+
+  <div id="subject-links"></div>
+  <div id="content">Đang tải nội dung...</div>
+
+  <script>
+    function loadSubject(fileName, subject) {
+      const linksDiv = document.getElementById('subject-links');
+      let linksHTML = '';
+
+      // --- Các link phụ theo môn ---
+      if (subject === 'toan') {
+        linksHTML = `
+          <a href="Toan.html">BT TT</a> |
+          <a href="link1.html">Bài tập 1</a> |
+		  <a href="link2.html">Bài tập 2</a> |
+		  <a href="link3.html">Bài tập 3</a> |
+		  <a href="link4.html">Bài tập 4</a> |		
+		  <a href="link5.html">Bài tập 5</a> |		  
+		  <a href="link6.html">Bài tập 6</a> |
+		  <!--
+		  <a href="link7.html">Bài tập 7</a> |
+		  <a href="link8.html">Bài tập 8</a> |
+		  <a href="link9.html">Bài tập 9</a> |
+          <a href="link10.html">Bài tập 10</a>`;
+		  -->
+      } else if (subject === 'tiengviet') {
+        linksHTML = `
+          <a href="tv1.html">Bài tập 1</a> |
+          <a href="tv2.html">Bài tập 2</a> |
+          <a href="tv3.html">Bài tập 3</a> |
+		  <a href="tv4.html">Bài tập 4</a> |
+          <a href="tv5.html">Bài tập 5</a>`;
+      } else if (subject === 'tienganh') {
+        linksHTML = `
+          <a href="#">Bài học</a> |
+          <a href="#">Từ vựng</a> |
+          <a href="#">Luyện tập</a>`;
+      }
+
+      linksDiv.innerHTML = linksHTML;
+
+      // --- Đọc file HTML và hiển thị ---
+      fetch(fileName)
+        .then(response => {
+          if (!response.ok) throw new Error('Không đọc được file ' + fileName);
+          return response.text();
+        })
+        .then(html => {
+          document.getElementById('content').innerHTML = html;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        })
+        .catch(err => {
+          document.getElementById('content').innerHTML = '❌ Không đọc được file ' + fileName;
+          console.error(err);
+        });
+    }
+
+    // --- Mặc định mở môn Toán ---
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSubject('Toan.html', 'toan');
+    });
+  </script>
+</body>
+</html>
